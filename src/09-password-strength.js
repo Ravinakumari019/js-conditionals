@@ -20,11 +20,45 @@
  *
  * Rules:
  *   - Empty string → "weak"
- *   - Non-string input → "weak"
+ *   - Non-string input → "weak".3
  *
  * @param {string} password - The password to evaluate
  * @returns {string} "weak", "medium", "strong", or "very strong"
  */
 export function checkPasswordStrength(password) {
-  // Your code here
+  let flag = 0;
+   if (typeof password !== "string" || password.length === 0) {
+    return "weak";
+  }
+
+  if (password.length >= 8) flag++;
+
+  let hasUpper = false;
+  let hasLower = false;
+  let hasNumber = false;
+  let hasSpecial = false;
+
+  const upper = "ABCDEFGHIJKLMNOPQRSTUVWXYZ";
+  const lower = "abcdefghijklmnopqrstuvwxyz";
+  const numbers = "0123456789";
+  const special = "!@#$%^&*()_+-=[]{}|;:,.<>?";
+
+  for (let ch of password) {
+    if (upper.includes(ch)) hasUpper = true;
+    else if (lower.includes(ch)) hasLower = true;
+    else if (numbers.includes(ch)) hasNumber = true;
+    else if (special.includes(ch)) hasSpecial = true;
+  }
+
+  if (hasUpper) flag++;
+  if (hasLower) flag++;
+  if (hasNumber) flag++;
+  if (hasSpecial) flag++;
+
+  if (flag <= 1) return "weak";
+  if (flag <= 3) return "medium";
+  if (flag === 4) return "strong";
+  return "very strong";
+  
+
 }
